@@ -71,6 +71,14 @@ python agent.py
 
 To end the conversation, type `exit` or `quit`.
 
+### 5. Run the Tests
+
+The tests in `tests/` check `add_model` and the patch review step on small sample repos. They need PyTorch, so install it in the same environment first.
+
+```bash
+python -m pytest tests
+```
+
 ## Project Structure
 
 ```text
