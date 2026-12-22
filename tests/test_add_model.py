@@ -16,16 +16,19 @@ from conftest import make_repo
 pytest.importorskip("torch")   # add_model builds every proposed model with PyTorch
 
 
+SID = "test-session"
+
+
 def propose(repo, model, **kwargs):
-    return add_model.invoke({"repo_name": repo, "model_name": model, **kwargs})
+    return add_model.invoke({"repo_name": repo, "model_name": model, "session_id": SID, **kwargs})
 
 
 def approve():
-    return review_pending_patches(ask=lambda question: "y")
+    return review_pending_patches(ask=lambda question: "y", session_id=SID)
 
 
 def reject():
-    return review_pending_patches(ask=lambda question: "n")
+    return review_pending_patches(ask=lambda question: "n", session_id=SID)
 
 
 def build(root, *models):

@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 repos/
 .env
+
+.venv/
+.pytest_cache/
